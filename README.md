@@ -4,7 +4,7 @@
 
 ## 👤 Front 팀원 소개
 
-|                                   Backend                                   |                                    Backend                                    |                            Backend                            |
+|                                   Frontend                                   |                                    Frontend                                    |                            Frontend                            |
 | :-------------------------------------------------------------------------: | :---------------------------------------------------------------------------: | :-----------------------------------------------------------: |
 |          <img src="https://github.com/Jihaeee.png" width="150" />           |        <img src="https://github.com/kim-seungbeom.png" width="150" />         |       <img src="https://github.com/sooowii.png" width="150" />       |
 | [강지혜](https://github.com/Jihaeee)<br/>COMP 37기<br/>COMP 38기 회장 | [김승범](https://github.com/kim-seungbeom)<br/>COMP 36기<br/>COMP 40기 멘토 | [정수영](https://github.com/sooowii)<br/>COMP 39기<br/>COMP 40기 멘토 |

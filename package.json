@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "gallery:thumbnails": "node scripts/generate-gallery-thumbnails.mjs",
+    "test:gallery": "node --test scripts/notion-gallery.test.mjs",
     "predev": "npm run gallery:thumbnails",
     "dev": "vite",
     "prebuild": "npm run gallery:thumbnails",

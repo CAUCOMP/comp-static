@@ -1,5 +1,7 @@
 # 갤러리 사진 관리
 
+운영진이 노션에서 새 사진을 올릴 때는 [노션 갤러리 안내](./notion-gallery.md)를 참고하세요. 아래는 기존 Git 방식으로 사진을 관리하는 절차입니다.
+
 1. 원본 사진을 `src/assets/gallery/gen-기수/` 폴더에 넣습니다. 배포 환경에서도 경로가 일치하도록 영문·숫자 파일명을 권장합니다.
 2. `src/data/gallery-entries.js`의 해당 기수에 `{ file: 'gen-40/example.jpeg', alt: '사진 설명' }`을 추가합니다. 목록 순서가 화면 표시 순서입니다.
 3. `npm run gallery:thumbnails`를 실행합니다. `npm run dev`와 `npm run build` 시작 시에도 자동 실행됩니다. 개발 서버가 켜진 상태에서 사진을 추가하거나 교체했다면 명령을 다시 실행합니다.

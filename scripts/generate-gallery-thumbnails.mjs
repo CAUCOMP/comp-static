@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import sharp from 'sharp'
+import { createThumbnail } from './gallery-thumbnail.mjs'
 import { galleryEntries } from '../src/data/gallery-entries.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -22,15 +22,9 @@ for (const [index, file] of files.entries()) {
   }
 
   const source = await readFile(path.join(sourceDirectory, file))
-  const metadata = await sharp(source).metadata()
-  const size = Math.min(800, metadata.width, metadata.height)
   const thumbnailFile = `${file}.webp`
   const target = path.join(thumbnailDirectory, thumbnailFile)
-  const { data, info } = await sharp(source)
-    .rotate()
-    .resize(size, size, { fit: 'cover', position: 'centre', withoutEnlargement: true })
-    .webp({ quality: 82, effort: 4 })
-    .toBuffer({ resolveWithObject: true })
+  const { data, info } = await createThumbnail(source)
 
   await mkdir(path.dirname(target), { recursive: true })
   await writeFile(target, data)

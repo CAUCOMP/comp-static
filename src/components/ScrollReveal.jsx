@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-const ScrollReveal = ({ children, className = '', delay = 0 }) => {
+const ScrollReveal = ({ children, className = '', delay = 0, threshold = 0.1 }) => {
   const elementRef = useRef(null)
   const [visible, setVisible] = useState(() =>
     typeof window === 'undefined' ||
@@ -17,14 +17,14 @@ const ScrollReveal = ({ children, className = '', delay = 0 }) => {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.1)
+        setVisible(entry.isIntersecting && entry.intersectionRatio >= threshold)
       },
-      { threshold: 0.1, rootMargin: '0px 0px -8% 0px' },
+      { threshold, rootMargin: '0px 0px -8% 0px' },
     )
 
     observer.observe(element)
     return () => observer.disconnect()
-  }, [])
+  }, [threshold])
 
   return (
     <div

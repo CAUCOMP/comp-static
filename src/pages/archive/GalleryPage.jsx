@@ -39,7 +39,7 @@ const GalleryPage = () => {
 
       <div className="flex flex-col gap-12 px-5 py-12 sm:px-10 lg:px-16">
         {galleryGroups.map(({ generation, items }) => (
-          <ScrollReveal key={generation}>
+          <ScrollReveal key={generation} threshold={0}>
             <SectionGroup generation={generation} items={items} onImageClick={setSelectedPhoto} />
           </ScrollReveal>
         ))}

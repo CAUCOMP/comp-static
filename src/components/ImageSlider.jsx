@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import study from '@/assets/slider/study.jpeg'
 import session from '@/assets/slider/session.jpeg'
 import project from '@/assets/slider/project.png'
@@ -12,23 +12,36 @@ const slides = [
 ]
 
 const ImageSlider = () => {
-    const [current, setCurrent] = useState(0);
+    const container = useRef(null)
+    const [ready, setReady] = useState(() => typeof IntersectionObserver === 'undefined')
+    const [current, setCurrent] = useState(0)
 
     useEffect(() => {
+        // Native lazy-loading may still request all four slides on the first screen.
+        if (!ready) {
+            const observer = new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting) setReady(true)
+            }, { rootMargin: '600px 0px' })
+            observer.observe(container.current)
+            return () => observer.disconnect()
+        }
+
         const timer = setInterval(() => {
             setCurrent(prev => (prev + 1) % slides.length)
         }, 4000)
-        
+
         return () => clearInterval(timer)
-    }, [])
+    }, [ready])
 
   return (
-    <div className="relative w-full max-w-90 h-110 shrink-0 overflow-hidden rounded-xl">
-        {slides.map((slide, index) => (
+    <div ref={container} className="relative w-full max-w-90 h-110 shrink-0 overflow-hidden rounded-xl">
+        {ready && slides.map((slide, index) => (
             <img
                 key={slide.image}
                 src={slide.image}
                 alt={slide.alt}
+                fetchPriority={index === 0 ? 'auto' : 'low'}
+                decoding="async"
                 aria-hidden={index !== current}
                 className={`absolute inset-0 w-full h-full ${slide.fit} transition-opacity duration-1000
                             ${index === current ? 'opacity-100' : 'opacity-0'}`}

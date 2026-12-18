@@ -38,9 +38,46 @@ html {
 body {
   background-color: #000925;
   color: #f5f9fe;
-  font-family: 'Paperozi'
+  font-family: 'Paperozi', 'Paperlogy Full', sans-serif;
 }
 
+/* Static UI glyphs. Inline the two weights used by the navbar and hero. */
+@font-face {
+  font-family: 'Paperozi';
+  src: url('./assets/fonts/Paperlogy-3Light-ui.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Paperozi';
+  src: url('./assets/fonts/Paperlogy-4Regular-ui.woff2?inline') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Paperozi';
+  src: url('./assets/fonts/Paperlogy-5Medium-ui.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Paperozi';
+  src: url('./assets/fonts/Paperlogy-6SemiBold-ui.woff2?inline') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Paperozi';
+  src: url('./assets/fonts/Paperlogy-7Bold-ui.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Keep the full faces available for new characters and other weights. */
 @font-face {
     font-family: 'Paperozi';
     src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-1Thin.woff2') format('woff2');
@@ -56,35 +93,35 @@ body {
 }
 
 @font-face {
-    font-family: 'Paperozi';
+    font-family: 'Paperlogy Full';
     src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-3Light.woff2') format('woff2');
     font-weight: 300;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'Paperozi';
+    font-family: 'Paperlogy Full';
     src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');
     font-weight: 400;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'Paperozi';
+    font-family: 'Paperlogy Full';
     src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2');
     font-weight: 500;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'Paperozi';
+    font-family: 'Paperlogy Full';
     src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2');
     font-weight: 600;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'Paperozi';
+    font-family: 'Paperlogy Full';
     src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');
     font-weight: 700;
     font-display: swap;
